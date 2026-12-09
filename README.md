@@ -331,20 +331,51 @@ Also add `my_robot_interfaces` to the executable's `ament_target_dependencies` c
 
 ## Parameters
 - Parameters provide configurable settings for a node. Each has a name and a data type.
-- Parameters belong to a specific node. Their current values exist while that node is running and can be provided at startup or changed at runtime.
+- Parameters belong to a specific node. Their values can be provided at startup or changed while the node is running.
 - Declare a parameter by specifying its name and default value:
+
+  **Python**
+
   ```python
   self.declare_parameter("parameter_name", default_value)
   ```
-  For example, declare a `speed` parameter with a floating-point default value measured in meters per second (m/s):
+
+  **C++**
+
+  ```cpp
+  this->declare_parameter("parameter_name", default_value)
+  ```
+
+- For example, declare a `speed` parameter with a floating-point default value measured in meters per second (m/s):
+
+  **Python**
+
   ```python
   self.declare_parameter("speed", 0.0)
   ```
+
+  **C++**
+
+  ```cpp
+  this->declare_parameter("speed", 0.0)
+  ```
+
 - Read the current value of `speed`:
+
+  **Python**
+
   ```python
   self.speed = self.get_parameter("speed").value
   ```
+
+  **C++**
+
+  ```cpp
+  double speed = this->get_parameter("speed").as_double();
+  ```
+
 - Set `speed` to 1.5 m/s when running the node. The parameter name must match one declared by the node:
+
   ```bash
   ros2 run my_pkg my_node --ros-args -p speed:=1.5
   ```

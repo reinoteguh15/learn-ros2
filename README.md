@@ -13,6 +13,7 @@ Personal notes for learning ROS 2 Humble, with Python and C++ examples.
 - [Interfaces](#interfaces)
 - [Creating a Custom Interface](#creating-a-custom-interface)
 - [Using Custom Interfaces](#using-custom-interfaces)
+- [Parameters](#parameters)
 
 ## Prerequisites
 
@@ -327,3 +328,23 @@ find_package(my_robot_interfaces REQUIRED)
 ```
 
 Also add `my_robot_interfaces` to the executable's `ament_target_dependencies` call.
+
+## Parameters
+- Parameters provide configurable settings for a node. Each has a name and a data type.
+- Parameters belong to a specific node. Their current values exist while that node is running and can be provided at startup or changed at runtime.
+- Declare a parameter by specifying its name and default value:
+  ```python
+  self.declare_parameter("parameter_name", default_value)
+  ```
+  For example, declare a `speed` parameter with a floating-point default value measured in meters per second (m/s):
+  ```python
+  self.declare_parameter("speed", 0.0)
+  ```
+- Read the current value of `speed`:
+  ```python
+  self.speed = self.get_parameter("speed").value
+  ```
+- Set `speed` to 1.5 m/s when running the node. The parameter name must match one declared by the node:
+  ```bash
+  ros2 run my_pkg my_node --ros-args -p speed:=1.5
+  ```
